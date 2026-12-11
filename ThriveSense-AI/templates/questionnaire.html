@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wellbeing Questionnaire | ThriveSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* =====================================
+           QUESTIONNAIRE PAGE
+        ===================================== */
+
+        .q-page {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 65px 25px 85px;
+        }
+
+        .q-heading {
+            max-width: 750px;
+            margin: 0 auto 35px;
+            text-align: center;
+        }
+
+        .q-heading h1 {
+            font-family: 'Manrope', sans-serif;
+            color: #194d47;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .q-heading h1 span {
+            color: #6b9d87;
+        }
+
+        .q-heading > p:last-child {
+            color: #687b75;
+            font-size: 14px;
+        }
+
+        .q-badge {
+            display: inline-block;
+            margin-bottom: 17px;
+            padding: 8px 15px;
+            background: #e0f0e7;
+            color: #286b61;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        /* NOTICE */
+
+        .q-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 19px 22px;
+            margin-bottom: 30px;
+            background: #edf5f0;
+            border: 1px solid #dcebe2;
+            border-left: 4px solid #286b61;
+            border-radius: 10px;
+        }
+
+        .q-notice-icon {
+            color: #286b61;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .q-notice p {
+            color: #45665b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* PROGRESS */
+
+        .q-progress-card {
+            position: sticky;
+            top: 95px;
+            z-index: 50;
+            padding: 20px 23px;
+            margin-bottom: 35px;
+            background: rgba(255,255,255,0.97);
+            border: 1px solid #e4eee8;
+            border-radius: 13px;
+            box-shadow: 0 7px 25px rgba(30,70,60,0.07);
+            backdrop-filter: blur(10px);
+        }
+
+        .q-progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .q-progress-top strong {
+            color: #194d47;
+            font-size: 13px;
+        }
+
+        .q-progress-top span {
+            color: #286b61;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .q-progress-track {
+            width: 100%;
+            height: 8px;
+            overflow: hidden;
+            background: #e3eee7;
+            border-radius: 20px;
+        }
+
+        .q-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #286b61, #82b69a);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .q-progress-caption {
+            display: block;
+            margin-top: 9px;
+            color: #84958e;
+            font-size: 10px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .q-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 42px 0 18px;
+        }
+
+        .q-section-number {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #dcefe4;
+            color: #286b61;
+            border-radius: 12px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .q-section-heading h2 {
+            color: #194d47;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+        }
+
+        .q-section-heading p {
+            color: #84958e;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        /* QUESTION CARDS */
+
+        .q-card {
+            position: relative;
+            padding: 24px 26px;
+            margin-bottom: 14px;
+            background: white;
+            border: 1px solid #e6eee9;
+            border-radius: 13px;
+            box-shadow: 0 4px 16px rgba(30,70,60,0.035);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .q-card:focus-within {
+            border-color: #8bb9a0;
+            box-shadow: 0 5px 20px rgba(40,107,97,0.09);
+        }
+
+        .q-question-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 17px;
+            color: #20332f;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.7;
+            cursor: pointer;
+        }
+
+        .q-question-number {
+            width: 29px;
+            height: 29px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #edf5f0;
+            color: #286b61;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .q-select-wrap {
+            position: relative;
+        }
+
+        .q-select {
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 42px 12px 15px;
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: #f9fcfa;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23286b61' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            border: 1px solid #dce8e1;
+            border-radius: 8px;
+            color: #20332f;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        .q-select:focus {
+            background-color: white;
+            border-color: #6b9d87;
+            box-shadow: 0 0 0 3px rgba(107,157,135,0.12);
+        }
+
+        .q-select.answered {
+            border-color: #9bc4aa;
+            background-color: #f5faf6;
+        }
+
+        /* SUBMIT AREA */
+
+        .q-submit-area {
+            margin-top: 40px;
+            padding: 30px;
+            background: white;
+            border: 1px solid #e4eee8;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 7px 25px rgba(30,70,60,0.05);
+        }
+
+        .q-submit-area h3 {
+            color: #194d47;
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .q-submit-area p {
+            color: #687b75;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .q-submit-button {
+            min-width: 240px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .q-submit-button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .q-error {
+            display: none;
+            margin: 0 0 20px;
+            padding: 12px 15px;
+            background: #fff1ef;
+            border: 1px solid #f2d3ce;
+            border-radius: 8px;
+            color: #a53f34;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        /* FOOTER */
+
+        .q-footer {
+            padding: 30px 15px;
+            background: #143f3a;
+            color: white;
+            text-align: center;
+        }
+
+        .q-footer p {
+            font-size: 11px;
+            color: #c2d8cd;
+        }
+
+        .q-footer p + p {
+            margin-top: 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .q-page {
+                padding: 45px 16px 65px;
+            }
+
+            .q-progress-card {
+                top: 105px;
+                padding: 16px;
+            }
+
+            .q-card {
+                padding: 19px 16px;
+            }
+
+            .q-section-heading {
+                margin-top: 32px;
+            }
+
+            .q-section-heading h2 {
+                font-size: 16px;
+            }
+
+            .q-submit-area {
+                padding: 25px 17px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .q-heading h1 {
+                font-size: 29px;
+            }
+
+            .q-notice {
+                padding: 15px;
+            }
+
+            .q-progress-top strong {
+                font-size: 11px;
+            }
+
+            .q-question-label {
+                font-size: 13px;
+            }
+
+            .q-submit-button {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .q-progress-fill {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        ThriveSense <span>AI</span>
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#questionnaire-form">Questionnaire</a>
+    </nav>
+
+    <a href="/" class="nav-button">Back to Home</a>
+
+</header>
+
+
+<main class="q-page">
+
+    <!-- PAGE HEADING -->
+
+    <section class="q-heading">
+
+        <span class="q-badge">
+            STUDENT WELLBEING CHECK-IN
+        </span>
+
+        <h1>
+            Your Wellbeing <span>Matters.</span>
+        </h1>
+
+        <p>
+            Take a moment to reflect on your experiences.
+            Your responses help generate an experimental
+            machine-learning screening result and personalised guidance.
+        </p>
+
+    </section>
+
+
+    <!-- IMPORTANT NOTICE -->
+
+    <div class="q-notice">
+
+        <span class="q-notice-icon">ⓘ</span>
+
+        <p>
+            <strong>Before you begin:</strong>
+            This questionnaire is part of an educational student
+            wellbeing screening project. It does not provide a
+            medical diagnosis or replace professional assessment.
+            Please respond honestly based on your experiences.
+        </p>
+
+    </div>
+
+
+    <!-- LIVE PROGRESS -->
+
+    <div class="q-progress-card">
+
+        <div class="q-progress-top">
+
+            <strong id="q-progress-text">
+                0 of {{ questions|length }} questions answered
+            </strong>
+
+            <span id="q-progress-percent">0%</span>
+
+        </div>
+
+        <div class="q-progress-track">
+            <div class="q-progress-fill" id="q-progress-fill"></div>
+        </div>
+
+        <small class="q-progress-caption">
+            Your progress updates automatically as you answer.
+        </small>
+
+    </div>
+
+
+    <!-- ORIGINAL QUESTIONNAIRE FORM -->
+
+    <form id="questionnaire-form"
+          method="POST"
+          action="{{ url_for('predict') }}">
+
+        {% set sections = [
+            ('Student Profile', 0, 5),
+            ('Academic Pressure', 5, 11),
+            ('Lifestyle and Daily Habits', 11, 17),
+            ('Financial and Physical Health', 17, 21),
+            ('Social Support and Relationships', 21, 39)
+        ] %}
+
+        {% for section, start, end in sections %}
+
+            <div class="q-section-heading">
+
+                <span class="q-section-number">
+                    {{ loop.index }}
+                </span>
+
+                <div>
+                    <h2>{{ section }}</h2>
+                    <p>Section {{ loop.index }} of {{ sections|length }}</p>
+                </div>
+
+            </div>
+
+
+            {% for q in questions[start:end] %}
+
+                <div class="q-card">
+
+                    <label class="q-question-label"
+                           for="{{ q.id }}">
+
+                        <span class="q-question-number">
+                            {{ loop.index + start }}
+                        </span>
+
+                        <span>{{ q.question }}</span>
+
+                    </label>
+
+                    <div class="q-select-wrap">
+
+                        <select
+                            id="{{ q.id }}"
+                            name="{{ q.id }}"
+                            class="q-select answer-select"
+                            required>
+
+                            <option value="">
+                                Select your answer
+                            </option>
+
+                            {% for option in q.options %}
+
+                                <option value="{{ option }}">
+                                    {{ option }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% endfor %}
+
+
+        <!-- VALIDATION MESSAGE -->
+
+        <div class="q-error" id="q-error" role="alert">
+            Please answer all questions before submitting.
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <div class="q-submit-area">
+
+            <h3>You're Almost There!</h3>
+
+            <p>
+                Review your answers and submit your questionnaire
+                to explore your personalised screening result.
+            </p>
+
+            <button type="submit"
+                    class="hero-button q-submit-button"
+                    id="q-submit-button">
+
+                Submit Questionnaire <span>→</span>
+
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<footer class="q-footer">
+
+    <p>© 2026 ThriveSense AI. All rights reserved.</p>
+
+    <p>
+        Educational wellbeing screening — not a medical diagnosis.
+    </p>
+
+</footer>
+
+
+<!-- PROGRESS AND FORM VALIDATION -->
+
+<script>
+    const form = document.getElementById("questionnaire-form");
+
+    const selects = Array.from(
+        document.querySelectorAll(".answer-select")
+    );
+
+    const progressText = document.getElementById("q-progress-text");
+    const progressPercent = document.getElementById("q-progress-percent");
+    const progressFill = document.getElementById("q-progress-fill");
+
+    const errorMessage = document.getElementById("q-error");
+    const submitButton = document.getElementById("q-submit-button");
+
+    const totalQuestions = selects.length;
+
+    function updateProgress() {
+
+        const answered = selects.filter(
+            select => select.value !== ""
+        ).length;
+
+        const percentage = totalQuestions > 0
+            ? Math.round((answered / totalQuestions) * 100)
+            : 0;
+
+        progressText.textContent =
+            answered + " of " + totalQuestions + " questions answered";
+
+        progressPercent.textContent = percentage + "%";
+
+        progressFill.style.width = percentage + "%";
+
+        selects.forEach(select => {
+
+            if (select.value !== "") {
+                select.classList.add("answered");
+            } else {
+                select.classList.remove("answered");
+            }
+
+        });
+
+        if (answered === totalQuestions) {
+            errorMessage.style.display = "none";
+        }
+    }
+
+
+    selects.forEach(select => {
+
+        select.addEventListener("change", updateProgress);
+
+    });
+
+
+    form.addEventListener("submit", function(event) {
+
+        const unanswered = selects.find(
+            select => select.value === ""
+        );
+
+        if (unanswered) {
+
+            event.preventDefault();
+
+            errorMessage.style.display = "block";
+
+            unanswered.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            unanswered.focus();
+
+            return;
+        }
+
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = "Processing Your Responses...";
+
+    });
+
+
+    updateProgress();
+
+</script>
+
+</body>
+</html>

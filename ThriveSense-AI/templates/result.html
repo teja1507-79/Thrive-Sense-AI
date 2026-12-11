@@ -1,0 +1,1323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Screening Results | ThriveSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* ===================================
+           RESULTS PAGE DESIGN
+        =================================== */
+
+        .result-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 25px 85px;
+        }
+
+        .result-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 35px;
+        }
+
+        .result-heading .tagline {
+            margin-bottom: 14px;
+        }
+
+        .result-heading h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.3;
+            color: #194d47;
+            margin-bottom: 12px;
+        }
+
+        .result-heading h1 span {
+            color: #6b9d87;
+        }
+
+        .result-heading p {
+            color: #687b75;
+            font-size: 14px;
+        }
+
+        /* GENERAL CARDS */
+
+        .result-card {
+            background: #ffffff;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid #e4eee8;
+            border-radius: 16px;
+            box-shadow: 0 7px 25px rgba(30,70,60,0.045);
+        }
+
+        .result-section-title {
+            font-family: 'Manrope', sans-serif;
+            color: #194d47;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .result-section-description {
+            color: #687b75;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 23px;
+        }
+
+        /* PREDICTION SUMMARY */
+
+        .prediction-card {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 42px 30px;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(180,220,194,0.35), transparent 35%),
+                linear-gradient(135deg, #ffffff, #f1f8f3);
+        }
+
+        .prediction-label {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #e0f0e7;
+            color: #286b61;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 20px;
+        }
+
+        .prediction-card h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(24px, 4vw, 34px);
+            color: #194d47;
+            margin-bottom: 13px;
+        }
+
+        .probability-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(43px, 7vw, 65px);
+            font-weight: 800;
+            line-height: 1.2;
+            color: #286b61;
+            margin: 15px 0;
+        }
+
+        .probability-caption {
+            color: #687b75;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .prediction-note {
+            max-width: 650px;
+            margin: 20px auto 0;
+            padding: 15px 18px;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid #e1ece5;
+            border-radius: 9px;
+            color: #687b75;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* SHAP SECTION */
+
+        .shap-intro {
+            margin-bottom: 22px;
+        }
+
+        .factor-card {
+            padding: 20px;
+            margin-bottom: 13px;
+            background: #fbfdfc;
+            border: 1px solid #e5eeeb;
+            border-radius: 12px;
+            transition: 0.25s ease;
+        }
+
+        .factor-card:hover {
+            border-color: #a9cdb8;
+            transform: translateY(-2px);
+        }
+
+        .factor-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .factor-name {
+            color: #20332f;
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .factor-value {
+            flex-shrink: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .factor-positive {
+            color: #a9662c;
+        }
+
+        .factor-negative {
+            color: #267c68;
+        }
+
+        .factor-neutral {
+            color: #687b75;
+        }
+
+        .factor-direction {
+            font-size: 11px;
+            line-height: 1.7;
+            color: #687b75;
+        }
+
+        .shap-explanation {
+            margin-top: 20px;
+            padding: 18px;
+            background: #edf5f0;
+            border-radius: 10px;
+            color: #45665b;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* AGENTIC AI */
+
+        .ai-section {
+            border-top: 4px solid #6b9d87;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .ai-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #dcefe4;
+            border-radius: 13px;
+            color: #286b61;
+            font-size: 27px;
+        }
+
+        .ai-header h2 {
+            font-family: 'Manrope', sans-serif;
+            color: #194d47;
+            font-size: 22px;
+        }
+
+        .ai-header p {
+            color: #687b75;
+            font-size: 11px;
+        }
+
+        .ai-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            margin-bottom: 22px;
+            background: #edf5f0;
+            color: #286b61;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .ai-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4d9b77;
+        }
+
+        .ai-status-fallback {
+            background: #fff5e8;
+            color: #96652c;
+        }
+
+        .ai-status-fallback .ai-status-dot {
+            background: #c28a3d;
+        }
+
+        .ai-summary {
+            padding: 25px;
+            margin-bottom: 25px;
+            background: linear-gradient(120deg, #edf6f1, #f8fbf9);
+            border-left: 4px solid #286b61;
+            border-radius: 11px;
+        }
+
+        .ai-summary h3 {
+            font-family: 'Manrope', sans-serif;
+            color: #194d47;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .ai-summary p {
+            color: #526963;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* GUIDANCE GRID */
+
+        .guidance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .guidance-card {
+            padding: 23px;
+            background: #ffffff;
+            border: 1px solid #e5eeeb;
+            border-radius: 13px;
+            transition: 0.25s ease;
+        }
+
+        .guidance-card:hover {
+            border-color: #a9cdb8;
+            box-shadow: 0 7px 20px rgba(30,70,60,0.06);
+        }
+
+        .guidance-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 15px;
+            background: #edf5f0;
+            border-radius: 11px;
+            color: #286b61;
+            font-size: 21px;
+        }
+
+        .guidance-card h3 {
+            font-family: 'Manrope', sans-serif;
+            color: #194d47;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .guidance-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .guidance-card li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 11px;
+            color: #526963;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .guidance-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #39836b;
+            font-weight: 800;
+        }
+
+        /* SUPPORT INFORMATION */
+
+        .support-box {
+            padding: 22px;
+            margin-top: 22px;
+            background: #edf5f0;
+            border: 1px solid #dcebe2;
+            border-radius: 12px;
+        }
+
+        .support-box h3 {
+            font-family: 'Manrope', sans-serif;
+            color: #194d47;
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .support-box p {
+            color: #526963;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* DISCLAIMER */
+
+        .disclaimer-card {
+            background: #f0f6f2;
+            border-left: 4px solid #286b61;
+        }
+
+        .disclaimer-card p {
+            color: #526963;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .disclaimer-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ACTIONS */
+
+        .result-actions {
+            padding: 35px 20px;
+            margin-top: 30px;
+            background: #ffffff;
+            border: 1px solid #e4eee8;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .result-actions h2 {
+            font-family: 'Manrope', sans-serif;
+            color: #194d47;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .result-actions p {
+            color: #687b75;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .result-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 47px;
+            padding: 13px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #286b61;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .result-button:hover {
+            background: #194d47;
+            transform: translateY(-2px);
+        }
+
+        .result-button.secondary {
+            background: #e5f1e9;
+            color: #194d47;
+        }
+
+        .result-button.secondary:hover {
+            background: #d2e7da;
+        }
+
+        /* FOOTER */
+
+        .result-footer {
+            padding: 30px 15px;
+            background: #143f3a;
+            color: white;
+            text-align: center;
+        }
+
+        .result-footer p {
+            color: #c2d8cd;
+            font-size: 11px;
+        }
+
+        .result-footer p + p {
+            margin-top: 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            .result-page {
+                padding: 40px 16px 60px;
+            }
+
+            .result-card {
+                padding: 23px 18px;
+            }
+
+            .guidance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .factor-top {
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .ai-header h2 {
+                font-size: 18px;
+            }
+
+            .prediction-card {
+                padding: 32px 17px;
+            }
+        }
+
+        @media(max-width: 430px) {
+
+            .result-heading h1 {
+                font-size: 29px;
+            }
+
+            .result-section-title {
+                font-size: 20px;
+            }
+
+            .result-actions .result-button {
+                width: 100%;
+                margin: 6px 0;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .result-page *,
+            .result-page *::before,
+            .result-page *::after {
+                transition: none !important;
+            }
+        }
+    .voice-controls {
+    background: #f0f7f5;
+    border: 1px solid #c8ded9;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.voice-controls h3 {
+    color: #194d47;
+    margin-bottom: 12px;
+}
+
+.voice-controls button {
+    background: white;
+    color: #286b61;
+    border: 1px solid #286b61;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.voice-controls #listenBtn {
+    background: #286b61;
+    color: white;
+}
+
+.voice-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.voice-controls #voiceStatus {
+    color: #526b66;
+    font-size: 13px;
+    margin-top: 12px;
+}
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        ThriveSense <span>AI</span>
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/questionnaire">Questionnaire</a>
+    </nav>
+
+    <a href="/" class="nav-button">Back to Home</a>
+
+</header>
+
+
+<main class="result-page">
+
+    <!-- PAGE HEADING -->
+
+    <section class="result-heading">
+
+        <p class="tagline">YOUR WELLBEING INSIGHTS</p>
+
+        <h1>
+            Your Screening <span>Results.</span>
+        </h1>
+
+        <p>
+            Thank you for completing the ThriveSense AI
+            student wellbeing questionnaire.
+            Explore your screening output and personalised guidance below.
+        </p>
+
+    </section>
+
+
+    <!-- PREDICTION SUMMARY -->
+
+    <section class="result-card prediction-card">
+
+        <span class="prediction-label">
+            MACHINE LEARNING SCREENING OUTPUT
+        </span>
+
+        <h2>{{ result.prediction_label }}</h2>
+
+        <div class="probability-value">
+            {{ result.positive_probability }}%
+        </div>
+
+        <p class="probability-caption">
+            Model-estimated probability of belonging to
+            the elevated PHQ-9 screening group
+        </p>
+
+        <div class="prediction-note">
+            This percentage represents a machine-learning
+            model output. It is not a clinical assessment,
+            diagnosis or measure of diagnostic certainty.
+        </div>
+
+    </section>
+
+
+    <!-- SHAP EXPLAINABLE AI -->
+
+    <section class="result-card">
+
+        <h2 class="result-section-title">
+            Understanding Your Prediction
+        </h2>
+
+        <p class="result-section-description">
+            Explainable AI uses SHAP values to identify
+            which questionnaire features contributed most
+            to this individual model prediction.
+        </p>
+
+        {% for item in result.explanations %}
+
+            <div class="factor-card">
+
+                <div class="factor-top">
+
+                    <div class="factor-name">
+                        {{ item.feature | replace('_', ' ') }}
+                    </div>
+
+                    <div class="factor-value
+                        {% if item.impact > 0 %}
+                            factor-positive
+                        {% elif item.impact < 0 %}
+                            factor-negative
+                        {% else %}
+                            factor-neutral
+                        {% endif %}">
+
+                        {{ "%+.5f"|format(item.impact) }}
+
+                    </div>
+
+                </div>
+
+                <div class="factor-direction">
+
+                    {% if item.impact > 0 %}
+
+                        Increased class 1 model output
+
+                    {% elif item.impact < 0 %}
+
+                        Decreased class 1 model output
+
+                    {% else %}
+
+                        No contribution to class 1 model output
+
+                    {% endif %}
+
+                    <br>
+
+                    SHAP contribution:
+                    {{ "%.5f"|format(item.impact) }}
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>No SHAP explanations are available for this result.</p>
+
+        {% endfor %}
+
+        <div class="shap-explanation">
+
+            <strong>How to interpret these values</strong>
+
+            <br>
+
+            Positive SHAP values push the model output
+            towards class 1. Negative SHAP values push
+            the model output away from class 1.
+
+            These values describe model behaviour and
+            do not establish the causes of an individual's
+            mental health experiences.
+
+        </div>
+
+    </section>
+
+
+    <!-- AGENTIC AI PERSONALIZED GUIDANCE -->
+
+    {% set guidance = result.get('agentic_guidance', {}) %}
+
+    <section class="result-card ai-section">
+
+        <div class="ai-header">
+
+            <div class="ai-icon">✧</div>
+
+            <div>
+                <h2>Agentic AI Guidance</h2>
+                <p>Personalised student wellbeing recommendations</p>
+            </div>
+
+        </div>
+
+        <p class="result-section-description">
+            Gemini-powered Agentic AI generates supportive
+            suggestions using your questionnaire responses,
+            screening output and Explainable AI information.
+        </p>
+
+
+        {% if guidance.get('status') == 'success' %}
+
+            <div class="ai-status">
+                <span class="ai-status-dot"></span>
+                Personalised AI guidance generated successfully
+            </div>
+
+        {% else %}
+
+            <div class="ai-status ai-status-fallback">
+                <span class="ai-status-dot"></span>
+                General wellbeing guidance displayed
+            </div>
+
+        {% endif %}
+
+
+        <!-- PERSONALIZED OVERVIEW -->
+
+        <div class="voice-controls">
+    <h3>Listen to AI Guidance</h3>
+
+    <button type="button" id="listenBtn">▶ Listen</button>
+    <button type="button" id="pauseBtn" disabled>⏸ Pause</button>
+    <button type="button" id="resumeBtn" disabled>▶ Resume</button>
+    <button type="button" id="stopBtn" disabled>■ Stop</button>
+
+    <p id="voiceStatus">Ready to read your AI guidance.</p>
+</div>  
+        <div class="ai-summary">
+
+            <h3>Personalised Overview</h3>
+
+            <p>
+                {{ guidance.get(
+                    'summary',
+                    'Focus on manageable steps that support your wellbeing.'
+                ) }}
+            </p>
+
+        </div>
+
+
+        <!-- GUIDANCE CATEGORIES -->
+
+        <div class="guidance-grid">
+
+
+            <!-- ACADEMIC -->
+
+            <div class="guidance-card">
+
+                <div class="guidance-icon">▤</div>
+
+                <h3>Academic and Study Guidance</h3>
+
+                <ul>
+
+                    {% for item in guidance.get('academic_guidance', []) %}
+
+                        <li>{{ item }}</li>
+
+                    {% else %}
+
+                        <li>Break large academic tasks into smaller manageable steps.</li>
+
+                        <li>Discuss academic pressure with a faculty mentor.</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+            <!-- LIFESTYLE -->
+
+            <div class="guidance-card">
+
+                <div class="guidance-icon">☘</div>
+
+                <h3>Lifestyle and Self-Care</h3>
+
+                <ul>
+
+                    {% for item in guidance.get('lifestyle_guidance', []) %}
+
+                        <li>{{ item }}</li>
+
+                    {% else %}
+
+                        <li>Maintain a consistent sleep schedule.</li>
+
+                        <li>Include regular breaks and physical activity.</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+            <!-- SOCIAL -->
+
+            <div class="guidance-card">
+
+                <div class="guidance-icon">♡</div>
+
+                <h3>Social and Emotional Wellbeing</h3>
+
+                <ul>
+
+                    {% for item in guidance.get('social_guidance', []) %}
+
+                        <li>{{ item }}</li>
+
+                    {% else %}
+
+                        <li>Stay connected with trusted friends and family.</li>
+
+                        <li>Consider speaking with a college counsellor.</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+            <!-- NEXT STEPS -->
+
+            <div class="guidance-card">
+
+                <div class="guidance-icon">✦</div>
+
+                <h3>Recommended Next Steps</h3>
+
+                <ul>
+
+                    {% for item in guidance.get('next_steps', []) %}
+
+                        <li>{{ item }}</li>
+
+                    {% else %}
+
+                        <li>Choose one manageable wellbeing action today.</li>
+
+                        <li>Seek qualified support if emotional difficulties persist.</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- SUPPORT INFORMATION -->
+
+        <div class="support-box">
+
+            <h3>Support Information</h3>
+
+            <p>
+                {{ guidance.get(
+                    'support_note',
+                    'You can seek support from a qualified mental health professional whenever needed.'
+                ) }}
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMPORTANT DISCLAIMER -->
+
+    <section class="result-card disclaimer-card">
+
+        <h2 class="result-section-title">
+            Important Information and Disclaimer
+        </h2>
+
+        <p>
+            ThriveSense AI is an experimental student wellbeing
+            screening project based on machine learning and
+            artificial intelligence. Its predictions are not
+            medical diagnoses and cannot replace assessment
+            by a qualified mental health professional.
+        </p>
+
+        <p>
+            SHAP explanations describe how the machine-learning
+            model produced its output. They do not establish
+            the causes of an individual's mental health experiences.
+        </p>
+
+        <p>
+            AI-generated recommendations are general supportive
+            suggestions and should not be treated as medical advice.
+        </p>
+
+        <p>
+            If you are experiencing suicidal thoughts or feel
+            unsafe, seek immediate support from a trusted person
+            or qualified emergency mental health service.
+        </p>
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <section class="result-actions">
+
+        <h2>Keep Your Wellbeing Report</h2>
+
+        <p>
+            Download a copy of your screening summary,
+            SHAP explanations and personalised AI guidance.
+        </p>
+
+
+        <form action="{{ url_for('download_report') }}"
+              method="POST">
+
+            {% for key, value in answers.items() %}
+
+                <input type="hidden"
+                       name="{{ key }}"
+                       value="{{ value }}">
+
+            {% endfor %}
+
+            <button type="submit" class="result-button">
+                ↓ Download PDF Report
+            </button>
+
+        </form>
+
+
+        <a href="{{ url_for('questionnaire') }}"
+           class="result-button secondary">
+
+            Retake Questionnaire
+
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="result-button secondary">
+
+            Return to Home
+
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer class="result-footer">
+
+    <p>© 2026 ThriveSense AI. All rights reserved.</p>
+
+    <p>
+        Educational wellbeing screening — not a medical diagnosis.
+    </p>
+
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const listenBtn = document.getElementById("listenBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
+
+    if (!("speechSynthesis" in window) ||
+        !("SpeechSynthesisUtterance" in window)) {
+
+        voiceStatus.textContent =
+            "Voice playback is not supported in this browser.";
+
+        listenBtn.disabled = true;
+        pauseBtn.disabled = true;
+        resumeBtn.disabled = true;
+        stopBtn.disabled = true;
+        return;
+    }
+
+    const speech = window.speechSynthesis;
+
+    let chunks = [];
+    let currentIndex = 0;
+    let currentUtterance = null;
+
+    let isPlaying = false;
+    let isPaused = false;
+    let isStopped = false;
+    let sessionId = 0;
+
+    function getGuidanceText() {
+
+        const aiSection = document.querySelector(".ai-section");
+
+        if (!aiSection) {
+            return "";
+        }
+
+        const elements = aiSection.querySelectorAll(
+            ".ai-summary p, .guidance-card li, .support-box p"
+        );
+
+        return Array.from(elements)
+            .map(element => element.innerText.trim())
+            .filter(Boolean)
+            .join(". ");
+    }
+
+    // Divide long guidance into smaller sentences.
+    function splitText(text) {
+
+        const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+
+        const result = [];
+        let currentChunk = "";
+
+        sentences.forEach(sentence => {
+
+            sentence = sentence.trim();
+
+            if (!sentence) return;
+
+            if ((currentChunk + " " + sentence).length > 180) {
+
+                if (currentChunk) {
+                    result.push(currentChunk);
+                }
+
+                currentChunk = sentence;
+
+            } else {
+
+                currentChunk += (currentChunk ? " " : "") + sentence;
+
+            }
+        });
+
+        if (currentChunk) {
+            result.push(currentChunk);
+        }
+
+        return result;
+    }
+
+    function updateButtons() {
+
+        listenBtn.disabled = false;
+        pauseBtn.disabled = !isPlaying || isPaused;
+        resumeBtn.disabled = !isPlaying || !isPaused;
+        stopBtn.disabled = !isPlaying;
+    }
+
+    function finishPlayback(message) {
+
+        isPlaying = false;
+        isPaused = false;
+        currentUtterance = null;
+
+        updateButtons();
+
+        voiceStatus.textContent = message;
+    }
+
+    function speakNextChunk(activeSession) {
+
+        if (activeSession !== sessionId || isStopped) {
+            return;
+        }
+
+        if (isPaused) {
+            return;
+        }
+
+        if (currentIndex >= chunks.length) {
+
+            finishPlayback("Finished reading AI guidance.");
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(
+            chunks[currentIndex]
+        );
+
+        currentUtterance = utterance;
+
+        utterance.lang = "en-IN";
+        utterance.rate = 1;
+        utterance.pitch = 1;
+
+        utterance.onstart = function () {
+
+            if (activeSession !== sessionId || isStopped) {
+                return;
+            }
+
+            voiceStatus.textContent =
+                "Reading AI guidance...";
+
+            updateButtons();
+        };
+
+        utterance.onend = function () {
+
+            if (activeSession !== sessionId || isStopped) {
+                return;
+            }
+
+            if (isPaused) {
+                return;
+            }
+
+            currentIndex++;
+
+            // Allow the browser to finish the current utterance.
+            setTimeout(function () {
+                speakNextChunk(activeSession);
+            }, 100);
+        };
+
+        utterance.onerror = function (event) {
+
+            if (activeSession !== sessionId || isStopped) {
+                return;
+            }
+
+            if (
+                event.error === "canceled" ||
+                event.error === "interrupted"
+            ) {
+                return;
+            }
+
+            finishPlayback(
+                "Voice playback error: " + event.error
+            );
+        };
+
+        speech.speak(utterance);
+    }
+
+    // LISTEN
+    listenBtn.addEventListener("click", function () {
+
+        const text = getGuidanceText();
+
+        if (!text) {
+
+            voiceStatus.textContent =
+                "No AI guidance found.";
+
+            return;
+        }
+
+        // Invalidate any previous playback session.
+        sessionId++;
+        const activeSession = sessionId;
+
+        isStopped = true;
+        speech.cancel();
+
+        isStopped = false;
+        isPaused = false;
+        isPlaying = true;
+
+        chunks = splitText(text);
+        currentIndex = 0;
+        currentUtterance = null;
+
+        voiceStatus.textContent =
+            "Starting AI guidance...";
+
+        updateButtons();
+
+        // Start after cancellation has been processed.
+        setTimeout(function () {
+
+            if (activeSession === sessionId && !isStopped) {
+                speakNextChunk(activeSession);
+            }
+
+        }, 150);
+    });
+
+    // PAUSE
+    pauseBtn.addEventListener("click", function () {
+
+        if (!isPlaying || isPaused) {
+            return;
+        }
+
+        if (speech.speaking) {
+
+            speech.pause();
+
+            isPaused = true;
+
+            voiceStatus.textContent =
+                "Playback paused.";
+
+            updateButtons();
+        }
+    });
+
+    // RESUME
+    resumeBtn.addEventListener("click", function () {
+    if (!isPlaying || !isPaused) {
+        return;
+    }
+
+    isPaused = false;
+    speech.resume();
+
+    voiceStatus.textContent = "Resuming AI guidance...";
+    updateButtons();
+});
+
+    // STOP
+    stopBtn.addEventListener("click", function () {
+
+        if (!isPlaying) {
+            return;
+        }
+
+        // Invalidate callbacks from the old speech session.
+        sessionId++;
+
+        isStopped = true;
+
+        speech.cancel();
+
+        chunks = [];
+        currentIndex = 0;
+        currentUtterance = null;
+
+        isPlaying = false;
+        isPaused = false;
+
+        voiceStatus.textContent =
+            "Playback stopped.";
+
+        updateButtons();
+    });
+
+    // Stop speech when leaving the page.
+    window.addEventListener("pagehide", function () {
+
+        sessionId++;
+        isStopped = true;
+
+        speech.cancel();
+
+    });
+
+    updateButtons();
+
+});
+</script>
+
+</body>
+</html>

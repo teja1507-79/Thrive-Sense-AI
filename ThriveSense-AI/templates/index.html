@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ThriveSense AI | Student Wellbeing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">
+        ThriveSense <span>AI</span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#technology">Technology</a>
+        <a href="#screening">Screening</a>
+        <a href="#support">Support</a>
+    </nav>
+
+    <a href="{{ url_for('questionnaire') }}" class="nav-button">
+        Get Started
+    </a>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span class="status-dot"></span>
+                STUDENT WELLBEING PLATFORM
+            </div>
+
+            <h1>
+                Understand Your Mind.
+                <span>Empower Your Future.</span>
+            </h1>
+
+            <p>
+                Your wellbeing is an important part of your journey.
+                Explore your emotional wellbeing through an intelligent
+                student-focused screening platform powered by
+                Machine Learning, Explainable AI and Agentic AI.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{{ url_for('questionnaire') }}"
+                   class="hero-button">
+                    Start Your Wellbeing Check
+                    <span>→</span>
+                </a>
+
+                <a href="#about" class="secondary-button">
+                    Discover ThriveSense
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span>
+                A private moment to reflect on your wellbeing.
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-glow"></div>
+
+            <div class="wellbeing-card">
+
+                <div class="card-top">
+                    <span class="mini-brand">THRIVESENSE AI</span>
+                    <span class="card-symbol">✦</span>
+                </div>
+
+                <div class="illustration">
+                    <div class="illustration-ring ring-one"></div>
+                    <div class="illustration-ring ring-two"></div>
+                    <div class="illustration-center">
+                        <span>✿</span>
+                    </div>
+                </div>
+
+                <h2>Your wellbeing matters.</h2>
+
+                <p>
+                    Small steps towards understanding yourself
+                    can make a meaningful difference.
+                </p>
+
+                <div class="card-bottom">
+                    <span>REFLECT</span>
+                    <span>UNDERSTAND</span>
+                    <span>GROW</span>
+                </div>
+
+            </div>
+
+            <div class="floating-note note-one">
+                <span class="note-icon">✧</span>
+                <div>
+                    <strong>Understand</strong>
+                    <small>Explore your wellbeing</small>
+                </div>
+            </div>
+
+            <div class="floating-note note-two">
+                <span class="note-icon">♡</span>
+                <div>
+                    <strong>You matter</strong>
+                    <small>Your journey is important</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION STRIP -->
+
+    <section class="feature-strip">
+
+        <div class="strip-item">
+            <span>01</span>
+            <div>
+                <strong>Reflect</strong>
+                <small>Explore your experiences</small>
+            </div>
+        </div>
+
+        <div class="strip-item">
+            <span>02</span>
+            <div>
+                <strong>Understand</strong>
+                <small>Explore model insights</small>
+            </div>
+        </div>
+
+        <div class="strip-item">
+            <span>03</span>
+            <div>
+                <strong>Grow</strong>
+                <small>Discover helpful guidance</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="content-section about-section" id="about">
+
+        <div class="section-heading">
+            <p class="tagline">ABOUT THRIVESENSE AI</p>
+
+            <h2>
+                Technology with
+                <span>a Human Touch.</span>
+            </h2>
+
+            <p>
+                ThriveSense AI is an educational student wellbeing
+                screening platform designed to explore wellbeing
+                indicators through an intelligent and understandable
+                digital experience.
+            </p>
+        </div>
+
+        <div class="about-grid">
+
+            <article class="about-card">
+                <div class="about-icon">◎</div>
+                <h3>Student-Centred Screening</h3>
+                <p>
+                    A structured 39-question questionnaire helps
+                    students reflect on academic, lifestyle,
+                    social and emotional experiences.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon">⌘</div>
+                <h3>Explainable Insights</h3>
+                <p>
+                    Explainable AI presents important model
+                    contributions to make the screening output
+                    easier to understand.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-icon">✧</div>
+                <h3>Personalised Guidance</h3>
+                <p>
+                    Gemini-powered Agentic AI provides supportive
+                    suggestions and practical next steps based
+                    on the screening information.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECHNOLOGY SECTION -->
+
+    <section class="technology-section" id="technology">
+
+        <div class="section-heading">
+            <p class="tagline">OUR TECHNOLOGY</p>
+
+            <h2>
+                Intelligence that
+                <span>Supports Understanding.</span>
+            </h2>
+
+            <p>
+                Three complementary technologies work together
+                to deliver an informative screening experience.
+            </p>
+        </div>
+
+        <div class="technology-grid">
+
+            <article class="technology-card">
+                <span class="technology-number">01</span>
+                <div class="technology-icon">◈</div>
+                <h3>Machine Learning</h3>
+                <p>
+                    A trained Random Forest model analyses
+                    questionnaire responses and generates
+                    a screening classification.
+                </p>
+            </article>
+
+            <article class="technology-card">
+                <span class="technology-number">02</span>
+                <div class="technology-icon">⌘</div>
+                <h3>Explainable AI</h3>
+                <p>
+                    SHAP-based explanations highlight
+                    influential input features associated
+                    with the model's output.
+                </p>
+            </article>
+
+            <article class="technology-card">
+                <span class="technology-number">03</span>
+                <div class="technology-icon">✦</div>
+                <h3>Agentic AI</h3>
+                <p>
+                    Gemini generates personalised academic,
+                    lifestyle, social and wellbeing guidance.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREENING SECTION -->
+
+    <section class="screening-section" id="screening">
+
+        <div class="screening-content">
+
+            <p class="tagline">YOUR WELLBEING JOURNEY</p>
+
+            <h2>
+                Take a Moment.
+                <span>Check In With Yourself.</span>
+            </h2>
+
+            <p>
+                Complete the 39-question student wellbeing
+                questionnaire and explore your personalised
+                screening result, understandable model insights
+                and supportive AI-generated guidance.
+            </p>
+
+            <div class="screening-points">
+                <span>✓ Structured questionnaire</span>
+                <span>✓ Explainable screening insights</span>
+                <span>✓ Personalised wellbeing guidance</span>
+            </div>
+
+            <a href="{{ url_for('questionnaire') }}"
+               class="hero-button">
+                Begin Your Screening
+                <span>→</span>
+            </a>
+
+            <small>
+                Please answer honestly. There are no right or
+                wrong answers.
+            </small>
+
+        </div>
+
+        <div class="screening-decoration">
+            <div class="decoration-circle circle-large"></div>
+            <div class="decoration-circle circle-medium"></div>
+            <div class="decoration-circle circle-small"></div>
+            <div class="decoration-message">
+                <span>✿</span>
+                <strong>Pause. Reflect. Grow.</strong>
+                <small>Every step towards self-understanding matters.</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SUPPORT SECTION -->
+
+    <section class="content-section support-section" id="support">
+
+        <div class="support-icon">♡</div>
+
+        <p class="tagline">YOU ARE NOT ALONE</p>
+
+        <h2>
+            Your wellbeing deserves
+            <span>care and attention.</span>
+        </h2>
+
+        <p>
+            If you are experiencing emotional difficulties,
+            consider speaking with someone you trust or
+            contacting a qualified mental health professional.
+            Seeking support is a positive step.
+        </p>
+
+        <div class="support-reminder">
+            ThriveSense AI is an educational screening tool.
+            It does not provide a medical diagnosis or replace
+            professional assessment.
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div>
+            <a href="#home" class="logo footer-logo">
+                ThriveSense <span>AI</span>
+            </a>
+
+            <p>
+                Encouraging awareness, understanding
+                and student wellbeing through technology.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#technology">Technology</a>
+            <a href="#screening">Screening</a>
+            <a href="#support">Support</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 ThriveSense AI. All rights reserved.</p>
+        <p>Educational wellbeing screening — not a medical diagnosis.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
